@@ -3,6 +3,7 @@ package ru.es.math;
 
 import ru.es.util.Words;
 
+import java.security.SecureRandom;
 import java.util.*;
 
 /**
@@ -15,6 +16,9 @@ import java.util.*;
 public class Rnd
 {
     public static Random random = new Random();
+
+    // Хеши и пароли — секреты (сессии, ссылки восстановления, новые пароли): только криптостойкий генератор.
+    private static final SecureRandom secureRandom = new SecureRandom();
 
     private static final String[] friendlyLetters = {
             "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
@@ -575,7 +579,7 @@ public class Rnd
         StringBuilder sb = new StringBuilder();
         while (size > 0)
         {
-            sb.append(Rnd.getRndFromArray(friendlyLetters));
+            sb.append(friendlyLetters[secureRandom.nextInt(friendlyLetters.length)]);
             size--;
         }
         return sb.toString();
@@ -585,7 +589,7 @@ public class Rnd
         StringBuilder sb = new StringBuilder();
         while (size > 0)
         {
-            sb.append(Rnd.getRndFromArray(friendlyPassLetters));
+            sb.append(friendlyPassLetters[secureRandom.nextInt(friendlyPassLetters.length)]);
             size--;
         }
         return sb.toString();
